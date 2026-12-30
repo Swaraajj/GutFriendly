@@ -2,7 +2,9 @@
 
 **Target:** Contabo Linux VPS  
 **Inspected:** 2026-08-10  
-**Scope:** Read-only analysis — **no code was modified** for this document.
+**Scope:** Historical inspection snapshot (2026-08-10).
+
+> **Maintenance note (2026-12-30):** The former database credential has been removed from this report and the tracked datasource configuration. The current application accepts `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. The findings below describe the original inspection, not a new deployment or security audit. Do not use old examples as live credentials.
 
 ---
 
@@ -143,7 +145,7 @@ java -jar GutFriendly-1.0.0.jar \
 | ID | Severity | Issue |
 |----|----------|-------|
 | B1 | **CRITICAL** | **CORS locked to localhost** (`WebCorsConfig` + vendor `@CrossOrigin(...5173)`). Browser calls from `https://yourdomain.com` will fail unless same-origin proxy is used **and** CORS is not still rejecting, or CORS is updated. |
-| B2 | **CRITICAL** | **DB password committed** in `src/main/resources/application.properties` (`Sk782378`). Must rotate and stop shipping secrets in the JAR/repo. |
+| B2 | **CRITICAL** | **DB password committed** in `src/main/resources/application.properties` (`[removed old credential]`). Must rotate and stop shipping secrets in the JAR/repo. |
 | B3 | **HIGH** | **`.env.example` DB vars unused.** Operators may think setting `DB_PASSWORD` env is enough — it is not. |
 | B4 | **HIGH** | **No authentication tokens.** Anyone who knows/guesses `vendorId` / `userId` / `inspectorId` can call APIs. Acceptable for demo; **not acceptable** for a public VPS without network lockdown or adding auth. |
 | B5 | **HIGH** | **Passwords stored and compared in plaintext** (users, vendors, inspectors, admins). |
@@ -371,7 +373,7 @@ No automatic migration pipeline exists — **schema depends on Hibernate + manua
 
 | Secret | Where | Risk |
 |--------|-------|------|
-| MySQL password `Sk782378` | Tracked `application.properties` | **Exposed in repo/JAR** — rotate |
+| MySQL password `[removed old credential]` | Tracked `application.properties` | **Exposed in repo/JAR** — rotate |
 | Sample user/vendor/inspector passwords | `scripts/sample-data.sql` | Demo only — change or omit in prod |
 | No cloud API keys | — | None found |
 

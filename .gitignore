@@ -32,3 +32,11 @@ build/
 ### VS Code ###
 .vscode/
 /docs/
+
+# Local environment and generated frontend output
+.env
+.env.*
+!.env.example
+node_modules/
+frontend/dist/
+frontend/*/dist/
